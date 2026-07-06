@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: tenacious-veena-fdbe117ffc-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-63d91a-coll-42f5c8cb7c8e4b208d2f498ff3e5bb43/ # e.g. /infallible-naveen-... tenacious-veena-fdbe117ffc/
+  scaleTargetRef:
+    name: tenacious-veena-fdbe117ffc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: tenacious-veena-fdbe117ffc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
